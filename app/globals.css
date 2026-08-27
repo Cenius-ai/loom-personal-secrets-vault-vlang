@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ── Loom design tokens ───────────────────────────────────
+   Direction: calm-precise, accent oklch(0.84 0.16 105), soft dark warm slate,
+   Schibsted Grotesk display + Inter body, hairline system, rounded-lg, no shadow.
+   Default surface: soft dark. Light mode via .light class on <html>.
+   ────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Typography */
+  --font-display: 'Schibsted Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Radius — consistent hairline shape language */
+  --radius-card: 0.75rem;
+  --radius-btn: 0.5rem;
+  --radius-input: 0.5rem;
+  --radius-sm: 0.375rem;
+
+  /* ── Dark palette (default) ─────────────────────────── */
+  --color-surface: oklch(0.16 0.01 105);
+  --color-surface-raised: oklch(0.20 0.01 105);
+  --color-surface-hover: oklch(0.23 0.01 105);
+  --color-surface-overlay: oklch(0.14 0.01 105);
+
+  --color-fg: oklch(0.91 0 0);
+  --color-fg-muted: oklch(0.62 0.01 105);
+  --color-fg-subtle: oklch(0.40 0.01 105);
+
+  --color-border: oklch(0.26 0.01 105);
+  --color-border-hairline: oklch(0.22 0.01 105);
+
+  /* Accent — the committed hue (105), one accent only */
+  --color-accent: oklch(0.84 0.16 105);
+  --color-accent-fg: oklch(0.18 0.02 105);
+  --color-accent-muted: oklch(0.84 0.08 105 / 0.12);
+
+  /* Semantic states */
+  --color-danger: oklch(0.52 0.18 22);
+  --color-danger-fg: oklch(0.95 0 0);
+  --color-danger-muted: oklch(0.52 0.18 22 / 0.15);
+
+  --color-success: oklch(0.50 0.14 155);
+  --color-success-fg: oklch(0.95 0 0);
+  --color-success-muted: oklch(0.50 0.14 155 / 0.15);
+
+  --color-info: oklch(0.55 0.10 240);
+  --color-info-fg: oklch(0.95 0 0);
+}
+
+/* ── Light mode overrides ──────────────────────────────── */
+@layer base {
+  .light {
+    --color-surface: oklch(0.97 0.003 105);
+    --color-surface-raised: oklch(0.995 0 0);
+    --color-surface-hover: oklch(0.93 0.005 105);
+    --color-surface-overlay: oklch(0.96 0.002 105);
+
+    --color-fg: oklch(0.20 0.02 105);
+    --color-fg-muted: oklch(0.48 0.02 105);
+    --color-fg-subtle: oklch(0.60 0.01 105);
+
+    --color-border: oklch(0.85 0.01 105);
+    --color-border-hairline: oklch(0.90 0.005 105);
+
+    --color-accent-fg: oklch(0.20 0.02 105);
+    --color-accent-muted: oklch(0.84 0.12 105 / 0.18);
+  }
+}
+
+/* ── Base styles ───────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  .light {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Focus ring — visible, accent-colored, no layout shift */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Scrollbar (dark) ──────────────────────────────────── */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.32 0.01 105);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.40 0.01 105);
+  }
+}
+
+/* ── Utility ───────────────────────────────────────────── */
+@utility container-page {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
