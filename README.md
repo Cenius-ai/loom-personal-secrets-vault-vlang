@@ -42,7 +42,7 @@ See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
 
 ## Architecture
 
-The repository contains 67 files of V source, organised under `app/`, `components/`, `data/`, `lib/`, `public/`, `scripts/`. `install.sh` provisions dependencies and seeds demo data so the app starts with something real to explore. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
+The repository contains 56 files of V source, organised under `app/`, `components/`, `data/`, `lib/`, `public/`, `scripts/`. `install.sh` provisions dependencies and seeds demo data so the app starts with something real to explore. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## Usage guide
 
